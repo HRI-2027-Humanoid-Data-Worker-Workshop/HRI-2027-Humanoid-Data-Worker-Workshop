@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Human Infrastructure of Robot Learning: Worker-Centered Perspectives on Robotic Data Work · HRI 2027 Workshop</title>
+  <meta name="description" content="A half-day, worker-centered workshop at HRI 2027 (Santa Clara, March 8, 2027) on the people who collect the data behind humanoid and robot foundation models.">
+  <meta property="og:title" content="The Human Infrastructure of Robot Learning: Worker-Centered Perspectives on Robotic Data Work · HRI 2027 Workshop">
+  <meta property="og:description" content="Centering robotics data workers in the future of robot learning. HRI 2027 · Santa Clara · March 8, 2027.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23FF2D55'/><circle cx='50' cy='38' r='12' fill='white'/><path d='M26 80 Q50 50 74 80' stroke='white' stroke-width='9' fill='none' stroke-linecap='round'/></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand">
+      <span class="brand-dot"></span>
+      <span>Human Infrastructure<span class="brand-light"> · HRI 2027</span></span>
+    </a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" id="navToggle">
+      <span></span><span></span>
+    </button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#voice">Worker Voice</a>
+      <a href="#call">Call</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#panel">Panel</a>
+      <a href="#organizers">Organizers</a>
+      <a href="#" class="pill pill-sm" data-link="submit">Submit</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <div class="hero-copy reveal">
+      <p class="eyebrow">HRI 2027 Workshop · Santa Clara, CA</p>
+      <h1 class="hero-title">
+        The Human<br>Infrastructure<br>of <span class="grad-text">Robot Learning.</span>
+      </h1>
+      <p class="hero-subtitle">Worker-Centered Perspectives on Robotic Data Work</p>
+      <p class="hero-sub">Every humanoid learns from a person first. A worker-centered workshop on the people whose bodies, homes, and hours produce the data behind robot foundation models.</p>
+      <div class="hero-meta">
+        <div><span class="meta-label">Date</span><span class="meta-value">March 8, 2027</span></div>
+        <div><span class="meta-label">Format</span><span class="meta-value">Half-day · In person</span></div>
+        <div><span class="meta-label">Venue</span><span class="meta-value">HRI 2027, Santa Clara</span></div>
+      </div>
+      <div class="hero-cta">
+        <a href="#call" class="pill">Call for participation</a>
+        <a href="#voice" class="link-arrow light">Are you a data worker? <span>›</span></a>
+      </div>
+    </div>
+
+    <!-- Motion-capture figure: a person rendered as sensor nodes -->
+    <div class="hero-figure reveal" aria-hidden="true">
+      <svg viewBox="0 0 420 520" class="mocap">
+        <defs>
+          <linearGradient id="boneGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#5AC8FA"/>
+            <stop offset="50%" stop-color="#AF52DE"/>
+            <stop offset="100%" stop-color="#FF2D55"/>
+          </linearGradient>
+          <radialGradient id="nodeGlow">
+            <stop offset="0%" stop-color="#fff"/>
+            <stop offset="40%" stop-color="#5AC8FA"/>
+            <stop offset="100%" stop-color="#5AC8FA" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- capture frame corners -->
+        <g class="frame" stroke="rgba(255,255,255,.35)" stroke-width="2" fill="none">
+          <path d="M20 60 V20 H60"/><path d="M360 20 H400 V60"/>
+          <path d="M20 460 V500 H60"/><path d="M360 500 H400 V460"/>
+        </g>
+        <text x="62" y="36" class="hud">REC ● 00:14:32</text>
+        <text x="270" y="492" class="hud">TASK 12 · FOLD</text>
+
+        <!-- hand trajectory trace -->
+        <path id="traj" d="M335 150 C 370 110, 380 200, 340 230 S 290 190, 335 150" class="trace"/>
+
+        <g class="bones" stroke="url(#boneGrad)" stroke-width="5" stroke-linecap="round" fill="none">
+          <line x1="210" y1="112" x2="210" y2="255"/>
+          <line x1="168" y1="128" x2="252" y2="128"/>
+          <line x1="168" y1="128" x2="146" y2="198"/>
+          <line x1="146" y1="198" x2="140" y2="265"/>
+          <line x1="252" y1="128" x2="288" y2="185"/>
+          <line x1="185" y1="258" x2="235" y2="258"/>
+          <line x1="185" y1="258" x2="178" y2="350"/>
+          <line x1="178" y1="350" x2="172" y2="440"/>
+          <line x1="235" y1="258" x2="244" y2="350"/>
+          <line x1="244" y1="350" x2="252" y2="440"/>
+        </g>
+        <!-- animated forearm -->
+        <g class="forearm">
+          <line x1="288" y1="185" x2="335" y2="150" stroke="#FF2D55" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="335" cy="150" r="14" fill="url(#nodeGlow)"/>
+          <circle cx="335" cy="150" r="5" fill="#fff"/>
+        </g>
+
+        <!-- head + head-mounted camera -->
+        <circle cx="210" cy="72" r="26" fill="none" stroke="url(#boneGrad)" stroke-width="4"/>
+        <rect x="222" y="48" width="26" height="16" rx="4" fill="#1d1d1f" stroke="#FF9500" stroke-width="2"/>
+        <circle cx="242" cy="56" r="3" fill="#FF3B30" class="blink"/>
+
+        <g class="nodes">
+          <circle cx="210" cy="112" r="5"/><circle cx="168" cy="128" r="5"/><circle cx="252" cy="128" r="5"/>
+          <circle cx="146" cy="198" r="5"/><circle cx="140" cy="265" r="5"/><circle cx="288" cy="185" r="5"/>
+          <circle cx="210" cy="255" r="5"/><circle cx="185" cy="258" r="5"/><circle cx="235" cy="258" r="5"/>
+          <circle cx="178" cy="350" r="5"/><circle cx="244" cy="350" r="5"/>
+          <circle cx="172" cy="440" r="5"/><circle cx="252" cy="440" r="5"/>
+        </g>
+        <!-- traveling sensor dot -->
+        <circle r="4" fill="#FFCC00">
+          <animateMotion dur="5s" repeatCount="indefinite"><mpath href="#traj"/></animateMotion>
+        </circle>
+        <!-- data packets streaming out -->
+        <g class="packets" fill="#34C759">
+          <rect x="360" y="300" width="8" height="8" rx="2"/>
+          <rect x="378" y="285" width="8" height="8" rx="2"/>
+          <rect x="370" y="320" width="8" height="8" rx="2"/>
+        </g>
+      </svg>
+      <p class="figure-caption">The worker's body is the instrument.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="container">
+    <p class="eyebrow dark reveal">About the workshop</p>
+    <h2 class="headline reveal">Robots are learning from people.<br><span class="muted">Let's see the people.</span></h2>
+    <div class="two-col reveal">
+      <p class="lead">Robot foundation models can now handle dexterous manipulation, articulated objects, and open-vocabulary tasks. That progress depends on huge amounts of multimodal data from teleoperation, egocentric video, and wearable devices, and this data is expensive and labor-intensive to collect.</p>
+      <p class="lead">It is produced by a growing network of <strong>robotics data workers</strong>, in data factories, industrial settings, and their own homes. Their working conditions and paths for advancement are still largely hidden. This workshop brings these workers together with researchers and industry leaders in robotics, HRI, human factors, and labor studies. Together we will ask how to center the human infrastructure behind robot learning.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ GOALS ============ -->
+<section class="section section-alt" id="goals">
+  <div class="container">
+    <p class="eyebrow dark reveal">Goals</p>
+    <h2 class="headline reveal">Four things we set out to do.</h2>
+    <div class="tiles">
+      <article class="tile reveal" style="--accent: var(--blue)">
+        <div class="tile-icon">01</div>
+        <h3>Document the work</h3>
+        <p>Use workers' own accounts to map what is known and unknown about robotic data work in every setting where it happens.</p>
+      </article>
+      <article class="tile reveal" style="--accent: var(--purple)">
+        <div class="tile-icon">02</div>
+        <h3>Name the human factors</h3>
+        <p>Translate stress, fatigue, workload, ergonomics, and privacy into guidance that designers of tasks, devices, and pipelines can act on.</p>
+      </article>
+      <article class="tile reveal" style="--accent: var(--pink)">
+        <div class="tile-icon">03</div>
+        <h3>Test the assumptions</h3>
+        <p>Examine the technical assumptions behind robot data pipelines, including whether human data transfers efficiently to robot bodies.</p>
+      </article>
+      <article class="tile reveal" style="--accent: var(--green)">
+        <div class="tile-icon">04</div>
+        <h3>Build lasting ties</h3>
+        <p>Start durable relationships among workers, researchers, and industry, including a charter for a worker advisory panel.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORKER VOICE ============ -->
+<section class="section section-dark" id="voice">
+  <div class="container">
+    <p class="eyebrow reveal">Worker voice</p>
+    <h2 class="headline light reveal">Nothing about workers,<br><span class="grad-text">without workers.</span></h2>
+    <p class="lead light narrow reveal">Robotics data workers may face retaliation from platforms or employers. We will not identify any worker or employer without consent, and all participants agree to ground rules for discussing testimony.</p>
+
+    <div class="principles">
+      <div class="principle reveal"><span class="p-dot" style="background:var(--green)"></span><h4>Paid for your time</h4><p>Workers are compensated for recording testimony and for in-person or remote attendance, including travel.</p></div>
+      <div class="principle reveal"><span class="p-dot" style="background:var(--blue)"></span><h4>Anonymous if you choose</h4><p>You can have your face blurred and your voice altered in any recording.</p></div>
+      <div class="principle reveal"><span class="p-dot" style="background:var(--purple)"></span><h4>You decide where it's shown</h4><p>Consent covers each use separately: the workshop session only, the report, or this website.</p></div>
+      <div class="principle reveal"><span class="p-dot" style="background:var(--orange)"></span><h4>Withdraw any time</h4><p>You can take back your recording at any point before the workshop.</p></div>
+      <div class="principle reveal"><span class="p-dot" style="background:var(--pink)"></span><h4>Workers review outputs</h4><p>A worker advisory panel reviews the white paper and other outputs that describe workers before release.</p></div>
+    </div>
+
+    <div class="cta-band reveal">
+      <div>
+        <h3>Do you collect data for robots?</h3>
+        <p>Teleoperation, wearable recording, filming chores at home, or work in a data factory: we want to hear from you. Join in person in Santa Clara or remotely, and you will be paid for your time.</p>
+      </div>
+      <a href="#" class="pill pill-light" data-link="worker">Share your experience</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CALL ============ -->
+<section class="section" id="call">
+  <div class="container">
+    <p class="eyebrow dark reveal">Call for participation</p>
+    <h2 class="headline reveal">Bring your perspective.</h2>
+    <div class="call-grid">
+      <div class="reveal">
+        <p class="lead">Apply with a <strong>position paper</strong> or a short <strong>statement of interest</strong>. There are no prerequisites. We will review submissions for relevance and for a balance of perspectives, and cap attendance at 40 so every working group stays small.</p>
+        <h4 class="list-title">Topics include, but are not limited to</h4>
+        <ul class="topic-list">
+          <li>Workers' experiences, conditions, and pay in data factories, industrial settings, and homes</li>
+          <li>Human factors of instrumented physical labor</li>
+          <li>Privacy and consent for recordings made in homes and workplaces</li>
+          <li>Data quality and robustness of data collection pipelines</li>
+          <li>Worker agency and pathways from data work to robot operation and maintenance jobs</li>
+          <li>Worker-centered and participatory research methods in robotics and HRI</li>
+        </ul>
+        <h4 class="list-title">We especially welcome</h4>
+        <div class="chips">
+          <span class="chip">Robot learning researchers</span><span class="chip">Human factors &amp; ergonomics</span>
+          <span class="chip">CSCW &amp; HCI</span><span class="chip">Labor scholars</span><span class="chip">Worker organizers</span>
+          <span class="chip">Industry data ops</span><span class="chip">Policy researchers</span><span class="chip">Robotics data workers</span>
+        </div>
+      </div>
+
+      <aside class="dates card reveal">
+        <h3>Important dates</h3>
+        <p class="small muted">All deadlines 23:59 Anywhere on Earth (AoE).</p>
+        <!-- TODO (organizers): confirm these proposed dates -->
+        <ol class="date-list">
+          <li><span class="d">Jan 29, 2027</span><span>Submissions due</span></li>
+          <li><span class="d">Feb 12, 2027</span><span>Notification of acceptance</span></li>
+          <li><span class="d">Feb 26, 2027</span><span>Camera-ready due</span></li>
+          <li class="hl"><span class="d">Mar 8, 2027</span><span>Workshop day, Santa Clara</span></li>
+        </ol>
+        <h4 class="list-title">Format</h4>
+        <!-- TODO (organizers): confirm page limits & template -->
+        <p class="small">Position papers: 2–4 pages plus references, ACM <code>sigconf</code> format, not anonymized. Statements of interest: up to 1 page. With the authors' consent, accepted papers will be posted on this site.</p>
+        <a href="#" class="pill full" data-link="submit">Submit via the submission portal</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCHEDULE ============ -->
+<section class="section section-alt" id="schedule">
+  <div class="container">
+    <p class="eyebrow dark reveal">Program</p>
+    <h2 class="headline reveal">Four hours, one conversation.</h2>
+    <p class="lead narrow reveal">Draft schedule. Start time and room will be announced when HRI assigns slots.</p>
+
+    <ol class="timeline">
+      <li class="reveal" style="--accent: var(--blue)">
+        <span class="t-time">0:00 – 0:30</span>
+        <div><h4>Welcome &amp; framing</h4><p>Ground rules for discussing workers' testimony, then one-minute lightning introductions from every participant.</p></div>
+      </li>
+      <li class="reveal" style="--accent: var(--pink)">
+        <span class="t-time">0:30 – 1:10</span>
+        <div><h4>Worker voice session</h4><p>Screening of recorded testimonies, with local workers joining in person or remotely, followed by facilitated discussion.</p></div>
+      </li>
+      <li class="reveal" style="--accent: var(--purple)">
+        <span class="t-time">1:10 – 1:55</span>
+        <div><h4>Hybrid panel</h4><p>Panelists from ethics, HRI, industry, and labor. A moderator opens with questions from the worker voice session, then participants take over.</p></div>
+      </li>
+      <li class="reveal break" style="--accent: var(--yellow)">
+        <span class="t-time">1:55 – 2:10</span>
+        <div><h4>Break &amp; poster session</h4><p>Coffee, and a walk through participants' posters.</p></div>
+      </li>
+      <li class="reveal" style="--accent: var(--orange)">
+        <span class="t-time">2:10 – 3:20</span>
+        <div><h4>Parallel working groups</h4><p>One group for each output (see below).</p></div>
+      </li>
+      <li class="reveal" style="--accent: var(--teal)">
+        <span class="t-time">3:20 – 3:50</span>
+        <div><h4>Report-back &amp; synthesis</h4><p>Each group presents its draft, commitments, and next steps.</p></div>
+      </li>
+      <li class="reveal" style="--accent: var(--green)">
+        <span class="t-time">3:50 – 4:00</span>
+        <div><h4>Closing</h4><p>Timeline and owners for next steps.</p></div>
+      </li>
+    </ol>
+
+    <h3 class="sub-headline reveal" id="outputs">What we'll leave with</h3>
+    <div class="tiles three">
+      <article class="tile reveal" style="--accent: var(--blue)">
+        <div class="tile-icon">A</div>
+        <h3>Grant collaborations</h3>
+        <p>Teams of faculty with shared interests, formed to go after specific grant opportunities on robotics data work.</p>
+      </article>
+      <article class="tile reveal" style="--accent: var(--pink)">
+        <div class="tile-icon">B</div>
+        <h3>White paper</h3>
+        <p>A co-authored report on the state of robotic data work and a research and practice agenda, posted here. Every participant is invited to contribute.</p>
+      </article>
+      <article class="tile reveal" style="--accent: var(--green)">
+        <div class="tile-icon">C</div>
+        <h3>Worker advisory panel</h3>
+        <p>A charter covering membership, compensation, and decision rights for a standing panel that guides the grants and research that follow.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PANEL ============ -->
+<section class="section" id="panel">
+  <div class="container">
+    <p class="eyebrow dark reveal">Panel</p>
+    <h2 class="headline reveal">Voices across the pipeline.</h2>
+    <div class="people">
+      <article class="person reveal">
+        <div class="avatar" data-initials="TA" style="--accent: var(--purple)"><img src="images/people/thomas-arnold.jpg" alt="Thomas Arnold"></div>
+        <h4>Thomas Arnold</h4><p class="role">Tufts University</p><p class="bio">Ethics of AI and human-robot interaction.</p>
+      </article>
+      <article class="person reveal">
+        <div class="avatar" data-initials="MH" style="--accent: var(--blue)"><img src="images/people/mike-hagenow.jpg" alt="Mike Hagenow"></div>
+        <h4>Mike Hagenow</h4><p class="role">University of Wisconsin–Madison</p><p class="bio">HRI research spanning algorithms and human factors.</p>
+      </article>
+      <article class="person reveal">
+        <div class="avatar" data-initials="PR" style="--accent: var(--orange)"><img src="images/people/pedro-reynolds-cuellar.jpg" alt="Pedro Reynolds-Cuéllar"></div>
+        <h4>Pedro Reynolds-Cuéllar</h4><p class="role">Robotics and AI Institute (RAI)</p><p class="bio">Ethical data collection for robotics.</p>
+      </article>
+      <article class="person tba reveal">
+        <div class="avatar" data-initials="+" style="--accent: var(--pink)"></div>
+        <h4>More to come</h4><p class="role">Industry, labor &amp; worker voices</p><p class="bio">Additional panelists, including a robotics data worker and a labor studies scholar, will be announced soon.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ORGANIZERS ============ -->
+<section class="section section-alt" id="organizers">
+  <div class="container">
+    <p class="eyebrow dark reveal">Organizers</p>
+    <h2 class="headline reveal">The team.</h2>
+    <!-- Photos: drop square images into images/people/ using the file names below. Initials show until a photo exists. -->
+    <div class="people four">
+      <article class="person reveal">
+        <div class="avatar" data-initials="LS" style="--accent: var(--blue)"><img src="images/people/lindsay-sanneman.jpg" alt="Lindsay Sanneman"></div>
+        <h4>Lindsay Sanneman</h4><p class="role">Arizona State University</p><p class="bio">Human factors of human-AI alignment and explainability in robotics and HRI.</p>
+      </article>
+      <article class="person reveal">
+        <div class="avatar" data-initials="YK" style="--accent: var(--pink)"><img src="images/people/yasmine-kotturi.jpg" alt="Yasmine Kotturi"></div>
+        <h4>Yasmine Kotturi</h4><p class="role">University of Maryland, Baltimore County</p><p class="bio">Human-centered AI, worker resilience, and community-engaged design with precarious workers.</p>
+      </article>
+      <article class="person reveal">
+        <div class="avatar" data-initials="ML" style="--accent: var(--purple)"><img src="images/people/michal-luria.jpg" alt="Michal Luria"></div>
+        <h4>Michal Luria</h4><p class="role">Center for Democracy &amp; Technology</p><p class="bio">Evaluating and designing sociotechnical systems in HRI, translated into policy and advocacy.</p>
+      </article>
+      <article class="person reveal">
+        <div class="avatar" data-initials="MW" style="--accent: var(--orange)"><img src="images/people/malaika-wanjihia.jpg" alt="Malaika Wanjihia"></div>
+        <h4>Malaika Wanjihia</h4><p class="role">UMBC · Johns Hopkins APL</p><p class="bio">Privacy concerns and physical impacts for data workers who train humanoid robots.</p>
+      </article>
+      <article class="person reveal">
+        <div class="avatar" data-initials="AJ" style="--accent: var(--teal)"><img src="images/people/avikam-jha.jpg" alt="Avikam Jha"></div>
+        <h4>Avikam Jha</h4><p class="role">Arizona State University</p><p class="bio">Human factors of robotics data collection.</p>
+      </article>
+      <article class="person reveal">
+        <div class="avatar" data-initials="PR" style="--accent: var(--orange)"><img src="images/people/pedro-reynolds-cuellar.jpg" alt="Pedro Reynolds-Cuéllar"></div>
+        <h4>Pedro Reynolds-Cuéllar</h4><p class="role">Robotics and AI Institute (RAI)</p><p class="bio">Mixed-methods research for evidence-based choices about robotics and AI.</p>
+      </article>
+      <article class="person reveal">
+        <div class="avatar" data-initials="MH" style="--accent: var(--blue)"><img src="images/people/mike-hagenow.jpg" alt="Mike Hagenow"></div>
+        <h4>Mike Hagenow</h4><p class="role">University of Wisconsin–Madison</p><p class="bio">Situational awareness, human-robot collaboration, and robot learning.</p>
+      </article>
+      <article class="person reveal">
+        <div class="avatar" data-initials="NG" style="--accent: var(--green)"><img src="images/people/nakul-gopalan.jpg" alt="Nakul Gopalan"></div>
+        <h4>Nakul Gopalan</h4><p class="role">Arizona State University · Logos Robotics Lab</p><p class="bio">Language grounding and robots that learn from demonstrations and natural language.</p>
+      </article>
+    </div>
+
+    <div class="partners reveal">
+      <p class="small muted">Reaching workers in partnership with networks including</p>
+      <div class="chips center">
+        <span class="chip">Gig Workers Rising</span><span class="chip">DAIR Luddite Lab</span>
+        <span class="chip">Upturn</span><span class="chip">Platform Cooperativism Consortium</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ READING ============ -->
+<section class="section" id="reading">
+  <div class="container">
+    <p class="eyebrow dark reveal">Background reading</p>
+    <h2 class="headline reveal">Start here.</h2>
+    <div class="reading">
+      <a class="read card reveal" href="https://www.technologyreview.com/2026/04/01/1134863/humanoid-data-training-gig-economy-2026-breakthrough-technology/" target="_blank" rel="noopener">
+        <span class="read-src">MIT Technology Review · 2026</span><h4>The gig workers who are training humanoid robots at home</h4><span class="read-go">Read ›</span></a>
+      <a class="read card reveal" href="https://www.technologyreview.com/2026/02/23/1133508/the-human-work-behind-humanoid-robots-is-being-hidden/" target="_blank" rel="noopener">
+        <span class="read-src">MIT Technology Review · 2026</span><h4>The human work behind humanoid robots is being hidden</h4><span class="read-go">Read ›</span></a>
+      <a class="read card reveal" href="https://restofworld.org/2026/china-ai-robotics-training-data/" target="_blank" rel="noopener">
+        <span class="read-src">Rest of World · 2026</span><h4>How China is using human labor to win the humanoid robot data race</h4><span class="read-go">Read ›</span></a>
+      <a class="read card reveal" href="https://doi.org/10.1145/3334480.3375157" target="_blank" rel="noopener">
+        <span class="read-src">CHI EA · 2020</span><h4>Worker-centered design: Expanding HCI methods for supporting labor</h4><span class="read-go">Read ›</span></a>
+      <a class="read card reveal" href="https://doi.org/10.1145/3555561" target="_blank" rel="noopener">
+        <span class="read-src">PACM HCI (CSCW) · 2022</span><h4>The data-production dispositif</h4><span class="read-go">Read ›</span></a>
+      <a class="read card reveal" href="https://doi.org/10.1145/3411764.3445518" target="_blank" rel="noopener">
+        <span class="read-src">CHI · 2021</span><h4>"Everyone wants to do the model work, not the data work"</h4><span class="read-go">Read ›</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section section-dark contact" id="contact">
+  <div class="container center reveal">
+    <h2 class="headline light">Questions?</h2>
+    <p class="lead light narrow">Contact the organizing team. Workers can reach us privately. We never share your identity without your consent.</p>
+    <a href="#" class="pill" data-link="email">Email the organizers</a>
+    <p class="contact-names">Yasmine Kotturi · <a href="mailto:kotturi@umbc.edu">kotturi@umbc.edu</a><br>Lindsay Sanneman · <a href="mailto:Lindsay.Sanneman@asu.edu">Lindsay.Sanneman@asu.edu</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <p>A workshop at <a href="https://humanrobotinteraction.org/2027/" target="_blank" rel="noopener">HRI 2027</a>, the 22nd ACM/IEEE International Conference on Human-Robot Interaction · March 8–12, 2027 · Santa Clara, CA</p>
+    <p class="muted">© 2027 Workshop organizers</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
