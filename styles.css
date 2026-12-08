@@ -229,3 +229,12 @@ code { font-family: var(--mono); font-size: .9em; background: var(--bg-alt); pad
 .section.page-top { padding-top: 160px; min-height: 70vh; }
 .nav-links a[aria-current="page"] { color: #fff; font-weight: 600; }
 .nav.light .nav-links a[aria-current="page"] { opacity: 1; }
+
+/* Worker page: payment and three ways to take part */
+.pay-range { display: inline-flex; flex-direction: column; gap: 4px; margin-top: 32px; padding: 18px 24px; border-radius: var(--radius); background: #1C1C1E; border: 1px solid #2C2C2E; }
+.pay-value { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; color: #F5F5F7; }
+.ways-title { font-size: 28px; letter-spacing: -0.02em; margin-top: 64px; color: #F5F5F7; }
+.principles.ways { grid-template-columns: repeat(3, 1fr); margin: 24px 0 32px; }
+.way-num { display: block; font-size: 32px; font-weight: 700; margin-bottom: 10px; }
+.small-note { color: #A1A1A6; font-size: 15px; margin-bottom: 48px; }
+@media (max-width: 820px) { .principles.ways { grid-template-columns: 1fr; } }
