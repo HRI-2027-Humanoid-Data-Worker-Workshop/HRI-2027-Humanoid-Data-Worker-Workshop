@@ -224,3 +224,8 @@ code { font-family: var(--mono); font-size: .9em; background: var(--bg-alt); pad
 .hero-subtitle + .hero-sub { margin-top: 14px; }
 .contact-names { margin-top: 28px; color: #A1A1A6; font-size: 15px; line-height: 1.8; }
 .contact-names a { color: #2997FF; }
+
+/* Separate pages: clear the fixed nav at the top */
+.section.page-top { padding-top: 160px; min-height: 70vh; }
+.nav-links a[aria-current="page"] { color: #fff; font-weight: 600; }
+.nav.light .nav-links a[aria-current="page"] { opacity: 1; }

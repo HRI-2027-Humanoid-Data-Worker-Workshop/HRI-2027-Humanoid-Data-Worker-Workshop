@@ -4,7 +4,8 @@
 Static site (HTML, CSS, and JS, with no build step) for GitHub Pages.
 
 ## Files
-- `index.html`: all page content. Search for `TODO` to find what still needs confirming.
+- `index.html`: main page content. Search for `TODO` to find what still needs confirming.
+- `workers.html`: separate page for data workers ("Are you a data worker?"), linked from the menu and the hero.
 - `styles.css`: design (Apple-style system colors and type).
 - `script.js`: **edit `SITE_LINKS` at the top** to add the submission portal, the worker form, and the contact email.
 - `images/people/`: organizer and panelist photos (see the README in that folder).
