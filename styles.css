@@ -246,3 +246,7 @@ code { font-family: var(--mono); font-size: .9em; background: var(--bg-alt); pad
 .nav.light .nav-links a.pill-outline:hover { background: rgba(0,0,0,.05); }
 .nav-links a.pill-outline[aria-current="page"] { background: rgba(255,255,255,.16); }
 .people.panelists { margin-top: 24px; }
+
+/* Linked names on person cards */
+.person h4 a { color: inherit; }
+.person h4 a:hover { color: var(--blue); text-decoration: underline; }
