@@ -250,3 +250,4 @@ code { font-family: var(--mono); font-size: .9em; background: var(--bg-alt); pad
 /* Linked names on person cards */
 .person h4 a { color: inherit; }
 .person h4 a:hover { color: var(--blue); text-decoration: underline; }
+.lead-tag { display: inline-block; margin-bottom: 8px; padding: 3px 12px; border-radius: 980px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; }
