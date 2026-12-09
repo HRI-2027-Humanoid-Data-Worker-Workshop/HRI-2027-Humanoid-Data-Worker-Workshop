@@ -251,3 +251,12 @@ code { font-family: var(--mono); font-size: .9em; background: var(--bg-alt); pad
 .person h4 a { color: inherit; }
 .person h4 a:hover { color: var(--blue); text-decoration: underline; }
 .lead-tag { display: inline-block; margin-bottom: 8px; padding: 3px 12px; border-radius: 980px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; }
+
+/* Goals inside the About section (white background) */
+.tiles.goals { margin-top: 24px; }
+.tiles.goals .tile { background: var(--bg-alt); }
+.two-col + .sub-headline { margin-top: 0; }
+/* Background alternation after merging Goals into About */
+.section-alt .dates { background: #fff; }
+#schedule .timeline li { background: var(--bg-alt); }
+#schedule .timeline li.break { background: #FFFBEA; }
