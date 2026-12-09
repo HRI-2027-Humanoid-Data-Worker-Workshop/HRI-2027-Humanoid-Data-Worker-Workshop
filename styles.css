@@ -260,3 +260,7 @@ code { font-family: var(--mono); font-size: .9em; background: var(--bg-alt); pad
 .section-alt .dates { background: #fff; }
 #schedule .timeline li { background: var(--bg-alt); }
 #schedule .timeline li.break { background: #FFFBEA; }
+
+/* Link to the draft proposal */
+.proposal-link { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: -24px 0 64px; font-size: 17px; }
+.draft-tag { display: inline-block; padding: 3px 10px; border-radius: 6px; background: #FFE5EA; color: #C8102E; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border: 1px dashed #C8102E; }
