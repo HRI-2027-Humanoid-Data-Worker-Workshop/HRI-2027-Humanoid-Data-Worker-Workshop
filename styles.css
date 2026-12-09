@@ -238,3 +238,11 @@ code { font-family: var(--mono); font-size: .9em; background: var(--bg-alt); pad
 .way-num { display: block; font-size: 32px; font-weight: 700; margin-bottom: 10px; }
 .small-note { color: #A1A1A6; font-size: 15px; margin-bottom: 48px; }
 @media (max-width: 820px) { .principles.ways { grid-template-columns: 1fr; } }
+
+/* Outline button (nav: "Are you a data worker?") */
+.pill-outline { background: transparent; border: 1px solid rgba(245,245,247,.6); color: #F5F5F7 !important; }
+.pill-outline:hover { background: rgba(255,255,255,.12); box-shadow: none; }
+.nav.light .nav-links a.pill-outline { border-color: var(--ink); color: var(--ink) !important; }
+.nav.light .nav-links a.pill-outline:hover { background: rgba(0,0,0,.05); }
+.nav-links a.pill-outline[aria-current="page"] { background: rgba(255,255,255,.16); }
+.people.panelists { margin-top: 24px; }
